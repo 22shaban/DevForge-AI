@@ -1,0 +1,62 @@
+# OpenCode Adapter
+
+This adapter connects **DevForge-AI** to **OpenCode (V2)** while keeping `core/`, `.agents/skills/`, and `agents/` completely platform-independent and unchanged.
+
+## Official Documentation
+
+- Agents (V2): https://opencode.ai/docs/agents/
+- Permissions (V2): https://opencode.ai/docs/permissions/
+- Configuration: https://opencode.ai/docs/config/
+- Instructions: https://opencode.ai/docs/instructions
+- Skills: https://opencode.ai/docs/skills/
+
+## How the Adapter Works
+
+1. **Core Rules (`opencode.json`):**
+   Uses OpenCode's native `"instructions"` array to load `AGENTS.md` and all four `core/*.md` files relative to the project root, plus global V2 `permissions` protecting `.env*` files and requiring approval for `git push`.
+2. **8 Specialist Wrappers (`.opencode/agents/*.md`):**
+   - `orchestrator-pm.md` uses `mode: primary` (main session agent, supports standalone fallback when subagent delegation is unavailable).
+   - The 7 specialists use `mode: subagent` so they do not clutter the primary agent picker and only load into isolated child sessions when delegated or `@mention`ed.
+   - All wrappers omit `model` so they inherit your active free/local model.
+   - Because OpenCode does not have a native agent-file `include` directive, each wrapper uses a thin prompt instruction to read and follow its canonical file under `agents/`.
+3. **12 Reusable Skills (`.agents/skills/*/SKILL.md`):**
+   Natively discovered by OpenCode at the project root using progressive disclosure.
+4. **Strict Read-Only Reviewer (`quality-security-reviewer.md`):**
+   Starts with a default-deny `*` rule, explicitly allows only `read`, `glob`, `grep`, and `skill`, and explicitly denies `edit`, `subagent`, `execute`, `websearch`, `webfetch`, and `shell` (no shell exceptions). It returns findings in its response rather than writing files.
+
+## Installation into a Target Project
+
+Prerequisite: Use an OpenCode version that supports V2 agent permissions (the permissions array).
+
+OpenCode discovers `opencode.json` and `.opencode/agents/` at the **project root**. To install DevForge-AI into a project:
+
+1. Copy `AGENTS.md`, `core/`, `agents/`, and `.agents/skills/` into your target project root.
+2. Copy `adapters/opencode/opencode.json` and `adapters/opencode/.opencode/` into your target project root.
+3. Confirm your target project root contains:
+   - `opencode.json`
+   - `AGENTS.md`
+   - `core/`
+   - `agents/`
+   - `.agents/skills/`
+   - `.opencode/agents/`
+
+## Verification
+
+### Static Checks (Before Running OpenCode)
+
+1. **Validate `opencode.json` JSON syntax:**
+   ```powershell
+   Get-Content opencode.json -Raw | ConvertFrom-Json
+   ```
+2. **Confirm all 8 wrappers and 12 skills exist:**
+   ```powershell
+   (Get-ChildItem .opencode/agents -Filter *.md).Count; (Get-ChildItem .agents/skills -Filter SKILL.md -Recurse).Count
+   ```
+   Expected output: `8` and `12`.
+
+### Runtime Verification (In OpenCode)
+
+Static checks do **not** verify OpenCode runtime behavior. After copying into a project root and starting `opencode`:
+1. Confirm `orchestrator-pm` is available as a primary agent (`Tab`).
+2. Confirm specialists are discoverable via `@` mention (e.g., `@quality-security-reviewer`).
+3. Verify `quality-security-reviewer` cannot edit files or run shell commands in your installed OpenCode version.
