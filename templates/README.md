@@ -4,7 +4,7 @@ Reusable, zero-cost, beginner-friendly starter templates that help you start new
 
 Once copied into your own project folder, these templates work **independently** of the `DevForge-AI` repository.
 
-## Available & Planned Templates
+## Available Templates
 
 | Template | Status | Purpose |
 | --- | --- | --- |
@@ -16,8 +16,8 @@ Once copied into your own project folder, these templates work **independently**
 
 1. **Every new project** starts with the `.ai/` memory starter:
    Copy `templates/ai-memory/.ai/` into the root of your new project folder (so `<your-project>/.ai/` exists).
-2. **If you are building a static website or full-stack local app:**
-   Once Stage B (`static-web/`) and Stage C (`local-app/`) are added, copy your chosen starter into `<your-project>/` alongside `.ai/`.
+2. **Choose a code starter (optional):**
+   Copy `templates/static-web/` (for a static site) or `templates/local-app/` (for a local Python + SQLite app) into `<your-project>/` alongside `.ai/`.
 
 ## Connecting a Project to Antigravity or OpenCode
 

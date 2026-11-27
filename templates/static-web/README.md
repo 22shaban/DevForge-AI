@@ -15,7 +15,12 @@ static-web/
 
 ## How to Copy into a New Project
 
-1. Copy all files from `templates/static-web/` into your new project folder (`<your-project>/`).
+1. Create your project folder and copy all files from `templates/static-web/` (including dotfiles like `.gitignore`):
+   ```powershell
+   New-Item -ItemType Directory -Force -Path "D:\Projects\my-static-site" | Out-Null
+   Get-ChildItem -Force "D:\Projects\DevForge-AI\templates\static-web" | Copy-Item -Destination "D:\Projects\my-static-site" -Recurse -Force
+   ```
+   *(If using File Explorer, enable **View → Show → Hidden items** before copying.)*
 2. Copy `templates/ai-memory/.ai/` into `<your-project>/.ai/` for shared project memory.
 3. Connect your preferred AI environment:
    - **Google Antigravity:** Copy `AGENTS.md`, `core/`, `agents/`, and `.agents/` into `<your-project>/` (see `adapters/antigravity/README.md`).

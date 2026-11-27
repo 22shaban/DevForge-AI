@@ -29,7 +29,10 @@ DevForge-AI/
 ├── adapters/
 │   ├── antigravity/                   # Google Antigravity setup & verification guide
 │   └── opencode/                      # OpenCode V2 config (opencode.json) & .opencode/agents/ wrappers
-└── templates/                         # (Planned - Phase 5) Reusable project & .ai/ starter templates
+└── templates/                         # Reusable project & .ai/ starter templates
+    ├── ai-memory/                     # .ai/ project memory starter
+    ├── static-web/                    # HTML5/CSS3/JS static site starter
+    └── local-app/                     # Python stdlib + SQLite local app starter
 ```
 
 ## Components
@@ -68,7 +71,13 @@ DevForge-AI/
 
 ### 4. Project Memory (`.ai/` — Per-Project Runtime Storage)
 
-When DevForge AI is used inside a software project, agents coordinate through plain Markdown files under that project's `.ai/` directory (such as `prd.md`, `design-system.md`, `architecture.md`, `decisions.md`, `tasks.md`, `api-contract.md`, `review-report.md`, and `known-issues.md` when needed). These files are created per project during execution and are not pre-populated in this repository until Phase 5 templates are added.
+When DevForge AI is used inside a software project, agents coordinate through plain Markdown files under that project's `.ai/` directory (such as `prd.md`, `design-system.md`, `architecture.md`, `decisions.md`, `tasks.md`, `api-contract.md`, `review-report.md`, and `known-issues.md` when needed). Starter templates for these files are provided under `templates/ai-memory/.ai/`.
+
+### 5. Reusable Starter Templates (`templates/`)
+
+- `templates/ai-memory/` — Reusable `.ai/` project memory and planning starter files.
+- `templates/static-web/` — Dependency-free HTML5, CSS3, and vanilla JavaScript starter.
+- `templates/local-app/` — Python 3 standard-library (`http.server` + `sqlite3`) local application starter.
 
 ## Current Status
 
@@ -76,4 +85,4 @@ When DevForge AI is used inside a software project, agents coordinate through pl
 - **Phase 2 (Complete):** Global Skills Library (12 skills in `.agents/skills/`).
 - **Phase 3 (Complete):** 8 Canonical Specialist Agents (`agents/`).
 - **Phase 4 (Complete):** Shared entry point (`AGENTS.md`) and Platform Adapters (`adapters/antigravity/` and `adapters/opencode/`).
-- **Phase 5 (Next):** Reusable project and `.ai/` starter templates (`templates/`).
+- **Phase 5 (Complete):** Reusable starter templates (`templates/ai-memory/`, `templates/static-web/`, and `templates/local-app/`).
