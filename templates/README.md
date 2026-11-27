@@ -10,7 +10,7 @@ Once copied into your own project folder, these templates work **independently**
 | --- | --- | --- |
 | `templates/ai-memory/` | **Available** | Shared `.ai/` project memory and planning starter files. |
 | `templates/static-web/` | **Available** | Minimal HTML5, CSS3, and vanilla JS static site starter. |
-| `templates/local-app/` | *Planned (Stage C)* | Lightweight local frontend + backend + SQLite starter. |
+| `templates/local-app/` | **Available** | Lightweight local frontend + backend + SQLite starter. |
 
 ## How to Choose & Copy a Template
 

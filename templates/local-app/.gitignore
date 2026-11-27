@@ -1,0 +1,22 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Local SQLite database files
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS metadata and logs
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*~

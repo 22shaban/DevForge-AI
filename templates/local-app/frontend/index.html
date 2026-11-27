@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[TODO: Local App Title]</title>
+  <meta name="description" content="[TODO: Short description of your local application.]">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>[TODO: Local App Name]</h1>
+      <p>Local-first starter powered by Python standard library and SQLite.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add Item</h2>
+      <form id="item-form" class="item-form">
+        <label for="item-title">Item Title</label>
+        <div class="form-row">
+          <input id="item-title" name="title" type="text" maxlength="120" required placeholder="Enter an item...">
+          <button type="submit">Add</button>
+        </div>
+      </form>
+      <p id="status-message" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <h2 id="list-heading">Saved Items</h2>
+      <p id="loading-state" class="muted">Loading items...</p>
+      <p id="empty-state" class="muted" hidden>No items saved yet. Add your first item above.</p>
+      <ul id="item-list" class="item-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
