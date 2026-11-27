@@ -6,38 +6,74 @@
 
 - **Zero-Cost First:** Prioritize open-source tools, local models, and genuinely free tiers so anyone can build software without paid subscriptions or surprise bills.
 - **Beginner-Friendly:** Make technical decisions, workflows, and verification steps transparent and easy to follow for an IT student or solo builder.
-- **Platform-Independent Core:** Keep rules, workflows, and skills portable across AI coding environments, with thin platform adapters where needed.
-- **Disciplined Engineering:** Prevent overengineering, unsafe file edits, and unverified claims through clear operating rules and human approval checkpoints.
+- **Platform-Independent Core:** Keep rules, skills, and specialist agent definitions portable across AI coding environments, with thin platform adapters where needed.
+- **Human-in-the-Loop Governance:** Enforce three mandatory human approval gates (Scope/PRD, Design/Architecture/Cost, and Pre-Deployment/Push) so the human always remains the final decision-maker.
 
-## Planned Architecture
-
-DevForge AI is organized into modular layers so each part can be reused across projects:
+## Repository Architecture
 
 ```text
 DevForge-AI/
-├── README.md                  # Project overview, architecture, and vision
-├── core/                      # Universal, platform-independent rules and workflows
-│   ├── operating-rules.md     # Safety, approval, and anti-overengineering rules
-│   ├── beginner-protocol.md   # Clear explanations and student-friendly guidance
-│   ├── zero-cost-policy.md    # Strict no-spend defaults and free-tool preference
-│   └── workflow.md            # Lifecycle, collaboration, checkpoints, and handoffs
-├── agents/                    # (Planned) 8 specialized AI agent definitions
-├── skills/                    # (Planned) Reusable Skills Library
-├── adapters/                  # (Planned) Platform adapters (Google Antigravity, OpenCode)
-└── templates/                 # (Planned) Reusable project starter templates
+├── README.md                          # Project overview, architecture, and status
+├── AGENTS.md                          # Shared platform-independent project entry point
+├── core/                              # Universal operating rules, beginner protocol, zero-cost policy, workflow
+│   ├── operating-rules.md
+│   ├── beginner-protocol.md
+│   ├── zero-cost-policy.md
+│   └── workflow.md
+├── .agents/
+│   ├── agents.json                    # Antigravity manifest registering root agents/
+│   ├── rules/
+│   │   └── devforge-core.md           # Antigravity always_on rule including core/*.md
+│   └── skills/                        # 12 reusable, platform-independent skills (SKILL.md)
+├── agents/                            # 8 canonical, platform-independent specialist agents
+├── adapters/
+│   ├── antigravity/                   # Google Antigravity setup & verification guide
+│   └── opencode/                      # OpenCode V2 config (opencode.json) & .opencode/agents/ wrappers
+└── templates/                         # (Planned - Phase 5) Reusable project & .ai/ starter templates
 ```
 
-## Long-Term Vision
+## Components
 
-Over time, DevForge AI will grow through structured phases into a complete development toolkit containing:
+### 1. Canonical Specialist Agents (`agents/`)
 
-1. **Universal Core Rules (`core/`):** Shared principles that every agent follows regardless of platform. *(Current Phase 1)*
-2. **8 Specialized AI Agents (`agents/`):** Role-focused agents covering planning, architecture, implementation, review, testing, documentation, and maintenance.
-3. **Reusable Skills Library (`skills/`):** Portable, task-specific instruction modules that agents can load on demand.
-4. **Platform Adapters (`adapters/`):** Lightweight mappings for **Google Antigravity** and **OpenCode** so the same ecosystem works across tools.
-5. **Reusable Project Templates (`templates/`):** Clean starter structures for common project types.
+1. `orchestrator-pm` — Central coordinator, task router, and `.ai/tasks.md` owner (supports standalone fallback when subagent delegation is unavailable).
+2. `product-analyst` — Defines MVP scope, user stories, and acceptance criteria in `.ai/prd.md`.
+3. `ui-ux-designer` — Plans user flows, wireframes, accessibility, and `.ai/design-system.md`.
+4. `software-architect` — Evaluates zero-cost stacks, plans `.ai/architecture.md`, logs `.ai/decisions.md`, and assesses AI necessity.
+5. `frontend-dev` — Builds responsive, accessible UIs following approved designs and contracts.
+6. `backend-dev` — Builds local-friendly backend logic, schemas, validation, and `.ai/api-contract.md`.
+7. `quality-security-reviewer` — Independently inspects code, tests, and security findings without unverified approvals.
+8. `devops-docs-engineer` — Handles safe Git workflows, accurate docs, and zero-cost deployment planning.
+
+### 2. Shared Skills Library (`.agents/skills/`)
+
+1. `beginner-mentor` — Plain-English explanations, practical examples, and one step at a time.
+2. `safety-and-cost` — Strict 4-tier cost classification and human approval stops.
+3. `product-requirements` — Minimal, testable MVP requirements without feature bloat.
+4. `ui-ux-design` — Accessible, responsive flows and UI states before coding.
+5. `architecture-planning` — Simple, lightweight folder structures and tech stacks.
+6. `database-api` — Local-friendly schemas and clear API contracts.
+7. `security-audit` — Secret checks, input validation, and auth/safety reviews.
+8. `testing-quality` — Practical unit/integration tests and verified command outputs.
+9. `debugging` — Root-cause isolation and minimal fixes without guessing.
+10. `performance-seo` — Local speed, asset-size, and foundational SEO checks.
+11. `git-workflow` — Safe staging, committing, secret protection, and push approval.
+12. `documentation` — Accurate, beginner-friendly docs matching actual files.
+
+### 3. Platform Adapters (`adapters/`)
+
+**Google Antigravity** and **OpenCode** are equal, supported environments connected through thin adapters:
+- **`adapters/antigravity/`:** Uses root `AGENTS.md`, `.agents/agents.json`, `.agents/rules/devforge-core.md`, and native `.agents/skills/` discovery.
+- **`adapters/opencode/`:** Provides OpenCode V2 `opencode.json` (loading `AGENTS.md` and `core/*.md`) plus 8 thin `.opencode/agents/*.md` wrappers with V2 `permissions` and native `.agents/skills/` discovery.
+
+### 4. Project Memory (`.ai/` — Per-Project Runtime Storage)
+
+When DevForge AI is used inside a software project, agents coordinate through plain Markdown files under that project's `.ai/` directory (such as `prd.md`, `design-system.md`, `architecture.md`, `decisions.md`, `tasks.md`, `api-contract.md`, `review-report.md`, and `known-issues.md` when needed). These files are created per project during execution and are not pre-populated in this repository until Phase 5 templates are added.
 
 ## Current Status
 
-- **Phase 1 (Complete):** Core foundation and documentation (`README.md` and `core/`).
-- **Next Phases:** Agent definitions, Skills Library, platform adapters, and project templates will be added incrementally with human approval.
+- **Phase 1 (Complete):** Core foundation (`core/`).
+- **Phase 2 (Complete):** Global Skills Library (12 skills in `.agents/skills/`).
+- **Phase 3 (Complete):** 8 Canonical Specialist Agents (`agents/`).
+- **Phase 4 (Complete):** Shared entry point (`AGENTS.md`) and Platform Adapters (`adapters/antigravity/` and `adapters/opencode/`).
+- **Phase 5 (Next):** Reusable project and `.ai/` starter templates (`templates/`).

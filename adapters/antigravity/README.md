@@ -54,3 +54,8 @@ Run these checks from the repository root in PowerShell:
    ```powershell
    Get-Content .agents/rules/devforge-core.md
    ```
+
+### Observed vs. Unverified Runtime Notes
+
+- **Observed:** `.agents/agents.json` JSON syntax, 8 `agents/*.md` files, 12 `.agents/skills/*/SKILL.md` files, and `.agents/rules/devforge-core.md` (with 4 explicit `@[label](path)` includes) were verified on disk, and Antigravity session discovery of those rules, agents, and skills was observed in this workspace.
+- **Unverified:** Independent runtime tool-enforcement testing (such as confirming tool-blocking behavior in a separate test run) has not been executed.

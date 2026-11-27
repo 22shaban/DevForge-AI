@@ -60,3 +60,12 @@ Static checks do **not** verify OpenCode runtime behavior. After copying into a 
 1. Confirm `orchestrator-pm` is available as a primary agent (`Tab`).
 2. Confirm specialists are discoverable via `@` mention (e.g., `@quality-security-reviewer`).
 3. Verify `quality-security-reviewer` cannot edit files or run shell commands in your installed OpenCode version.
+
+### Observed Checks (OpenCode v2.4.1 Temporary Test)
+
+Tested in a temporary project copy without invoking an LLM or modifying `D:\Projects\DevForge-AI`:
+- **Observed:** `opencode debug config` successfully parsed `opencode.json` and its 5 `instructions` entries.
+- **Observed:** `opencode debug agents` discovered all 8 agents (`orchestrator-pm` as `primary`, 7 specialists as `subagent`) and parsed their V2 `permissions` (including `quality-security-reviewer` strict read-only rules).
+- **Observed:** All 5 instruction files existed in the temporary root, and all 12 `.agents/skills/*/SKILL.md` files passed static directory and frontmatter compatibility checks.
+- **Limitation:** OpenCode `v2.4.1` provides no non-LLM `debug` command to list loaded skills.
+- **Untested:** Live skill loading inside a model session and actual agent/tool execution remain unverified.
