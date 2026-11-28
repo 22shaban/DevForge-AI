@@ -2,12 +2,12 @@
 
 **A Practical, Zero-Cost-First Guide to Building Software Safely with AI Agents**
 
-- **Version / Milestone:** Local milestone `7356d13` (`feat: harden local app template and agent workflows`)
+- **Release History:** Includes framework hardening (`7356d13`), student handbook (`d2cf950`), and release-readiness documentation (`69c7735`)
 - **Supported Environments:** Google Antigravity and OpenCode (V2)
 - **Target Audience:** College students, beginners, and self-taught developers
-- **Repository:** `D:\Projects\DevForge-AI` (local)
+- **Repository:** `https://github.com/22shaban/DevForge-AI.git`
 
-> **Important Repository Note:** The current local milestone `7356d13` (`feat: harden local app template and agent workflows`) is **local-only** and has not yet been pushed to GitHub (`origin/main` is one commit behind). If you download or clone from GitHub before the latest local changes are published, you may receive an earlier version of the repository.
+> **Important Repository Note:** The repository's initial release history includes the framework improvements, student handbook, and release-readiness documentation. Check the GitHub repository (`https://github.com/22shaban/DevForge-AI.git`) for the currently published commits.
 
 ---
 
@@ -233,7 +233,7 @@ If you cannot install Git yet, you can download a ZIP archive from GitHub:
    Get-ChildItem -Force
    ```
 
-> **Important Note on Repository Version:** The latest local milestone `7356d13` (`feat: harden local app template and agent workflows`) is currently **local-only** and has not been pushed to GitHub. Users cloning or downloading a ZIP from GitHub may receive an earlier version until those changes are published.
+> **Important Note on Repository Version:** The repository's initial release history includes the framework improvements, student handbook, and release-readiness documentation. Check the GitHub repository (`https://github.com/22shaban/DevForge-AI.git`) for the currently published commits.
 
 ### Difference Between `git clone` and ZIP Download
 
