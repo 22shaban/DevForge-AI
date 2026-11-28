@@ -201,9 +201,8 @@ cd D:\Projects
 
 **Step 3: Clone the DevForge-AI repository**
 ```powershell
-git clone https://github.com/YOUR-REPO-OWNER/DevForge-AI.git
+git clone https://github.com/22shaban/DevForge-AI.git
 ```
-*(Replace the URL with the actual GitHub repository URL you are cloning from.)*
 
 **Step 4: Enter the repository directory**
 ```powershell

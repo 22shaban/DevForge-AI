@@ -1,0 +1,25 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and local environment files (preserve .env.example)
+.env
+.env.*
+!.env.example
+
+# Node dependencies (for optional user projects)
+node_modules/
+
+# Local SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# OS metadata and editor/temp files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*~

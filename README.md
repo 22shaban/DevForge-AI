@@ -9,6 +9,21 @@
 - **Platform-Independent Core:** Keep rules, skills, and specialist agent definitions portable across AI coding environments, with thin platform adapters where needed.
 - **Human-in-the-Loop Governance:** Enforce three mandatory human approval gates (Scope/PRD, Design/Architecture/Cost, and Pre-Deployment/Push) so the human always remains the final decision-maker.
 
+## Quick Start
+
+1. **Clone the repository** in PowerShell (Windows 10/11):
+   ```powershell
+   git clone https://github.com/22shaban/DevForge-AI.git
+   cd DevForge-AI
+   ```
+2. **Read the Student & Beginner Handbook** for step-by-step setup, your first project tutorial, and Git safety:
+   - Markdown: [docs/guides/DevForge-AI-Student-Beginner-Handbook.md](docs/guides/DevForge-AI-Student-Beginner-Handbook.md)
+   - Printable A4 PDF: [docs/guides/DevForge-AI-Student-Beginner-Handbook.pdf](docs/guides/DevForge-AI-Student-Beginner-Handbook.pdf)
+3. **Choose your AI coding environment** (both share the same core rules, agents, skills, and `.ai/` project memory):
+   - **Google Antigravity:** Open the folder in Antigravity—`.agents/agents.json`, `.agents/rules/devforge-core.md`, and `.agents/skills/` are discovered automatically (see `adapters/antigravity/README.md` or Chapter 5 of the handbook).
+   - **OpenCode (V2):** Copy `AGENTS.md`, `core/`, `agents/`, `.agents/skills/`, `adapters/opencode/opencode.json`, and `adapters/opencode/.opencode/` into your project root and run `opencode` (see `adapters/opencode/README.md` or Chapter 6 of the handbook).
+4. **Start a new project** by copying `templates/ai-memory/.ai/` plus either `templates/static-web/` or `templates/local-app/` into a separate folder (never build inside the framework repo itself).
+
 ## Repository Architecture
 
 ```text
@@ -29,6 +44,7 @@ DevForge-AI/
 ├── adapters/
 │   ├── antigravity/                   # Google Antigravity setup & verification guide
 │   └── opencode/                      # OpenCode V2 config (opencode.json) & .opencode/agents/ wrappers
+├── docs/guides/                       # Student & Beginner Handbook (Markdown + A4 PDF)
 └── templates/                         # Reusable project & .ai/ starter templates
     ├── ai-memory/                     # .ai/ project memory starter
     ├── static-web/                    # HTML5/CSS3/JS static site starter
