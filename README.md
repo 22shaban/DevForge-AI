@@ -95,6 +95,14 @@ When DevForge AI is used inside a software project, agents coordinate through pl
 - `templates/static-web/` — Dependency-free HTML5, CSS3, and vanilla JavaScript starter.
 - `templates/local-app/` — Python 3 standard-library (`http.server` + `sqlite3`) local application starter.
 
+## Compatibility & Known Limitations
+
+- **Google Antigravity:** Discovers `AGENTS.md`, `.agents/rules/devforge-core.md`, `.agents/agents.json`, and `.agents/skills/` automatically. In tested configurations where custom subagents are read-only, `orchestrator-pm` uses its documented standalone sequential fallback while `quality-security-reviewer` remains read-only (see `adapters/antigravity/README.md`).
+- **OpenCode (V2):** Tested with `opencode v2.4.1` (`opencode debug config` and `opencode debug agents`). Enforces V2 `permissions` including strict read-only `quality-security-reviewer`. Because `.agents/` is a dot-directory, OpenCode's `Glob` may skip `.agents/skills/` unless `hidden: true` is passed—use the `skill` tool or direct file reads (see `adapters/opencode/README.md`).
+- **Standalone Mode:** When multi-agent delegation is unavailable, `orchestrator-pm` operates sequentially using `agents/*.md` and `.ai/` memory files, labeling self-checks `Standalone Self-Review (No Tool Isolation)`.
+- **Model & Hardware Variance:** Tool availability, hosted free-model quotas, and local-model performance can vary by provider and hardware (for example, local Ollama `llama3.1:8b` timed out after 60 seconds in a tested configuration).
+- **Detailed Findings:** See the [Student & Beginner Handbook (Markdown)](docs/guides/DevForge-AI-Student-Beginner-Handbook.md) (Chapters 5, 6, 12, and 15) or the [Printable A4 PDF](docs/guides/DevForge-AI-Student-Beginner-Handbook.pdf).
+
 ## Current Status
 
 - **Phase 1 (Complete):** Core foundation (`core/`).
@@ -102,3 +110,4 @@ When DevForge AI is used inside a software project, agents coordinate through pl
 - **Phase 3 (Complete):** 8 Canonical Specialist Agents (`agents/`).
 - **Phase 4 (Complete):** Shared entry point (`AGENTS.md`) and Platform Adapters (`adapters/antigravity/` and `adapters/opencode/`).
 - **Phase 5 (Complete):** Reusable starter templates (`templates/ai-memory/`, `templates/static-web/`, and `templates/local-app/`).
+- **Cross-Environment Validation & Public Release Prep (Complete):** Hardened `templates/local-app/` and workflows, validated Antigravity and OpenCode V2 configurations, added the 15-chapter Student & Beginner Handbook (`docs/guides/`), and added MIT [LICENSE](LICENSE), root [.gitignore](.gitignore), and [CONTRIBUTING.md](CONTRIBUTING.md).
