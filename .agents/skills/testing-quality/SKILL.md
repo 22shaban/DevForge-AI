@@ -24,9 +24,10 @@ Follow `core/operating-rules.md` (accuracy/verification) and `core/beginner-prot
 
 1. **Identify What to Verify:** List the key behaviors and edge cases (e.g., valid input, empty input, invalid input).
 2. **Choose Simple Local Tools:** Use the language's built-in test runner or standard free open-source testing library (ask approval before installing new dependencies).
-3. **Write Focused Tests:** Keep each test short, independent, and testing one clear behavior with an explicit assertion.
-4. **Run the Relevant Checks:** Execute the tests/linters and observe the actual output—never assume a test passes without running it.
-5. **Report Exact Results:** Share the exact command run, how many tests passed/failed, and any remaining manual checks.
+3. **Prefer Lightweight In-Memory HTTP Handler Tests:** For ordinary route, validation, and error-handling logic, test the HTTP handler in memory (e.g., stubbing request/response streams with `io.BytesIO` and a temporary database) without binding a real network port. Use a real local-server integration test only when verifying socket binding, startup config, or end-to-end HTTP transport.
+4. **Write Focused Tests:** Keep each test short, independent, and testing one clear behavior with an explicit assertion.
+5. **Run the Relevant Checks:** Execute the tests/linters and observe the actual output—never assume a test passes without running it.
+6. **Report Exact Results:** Share the exact command run, how many tests passed/failed, and any remaining manual checks.
 
 ## Rules and Constraints
 

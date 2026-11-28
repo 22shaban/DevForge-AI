@@ -69,3 +69,13 @@ Tested in a temporary project copy without invoking an LLM or modifying `D:\Proj
 - **Observed:** All 5 instruction files existed in the temporary root, and all 12 `.agents/skills/*/SKILL.md` files passed static directory and frontmatter compatibility checks.
 - **Limitation:** OpenCode `v2.4.1` provides no non-LLM `debug` command to list loaded skills.
 - **Untested:** Live skill loading inside a model session and actual agent/tool execution remain unverified.
+
+### Observed Skill Discovery Behavior (Phase 8.2, OpenCode `v2.4.1`)
+
+- **VERIFIED (Phase 8.2 test environment):** `.agents/skills/` remains the canonical skill location—do **not** duplicate skills into another directory.
+- **Hidden-Directory `Glob` Caveat:** In the Phase 8.2 OpenCode `v2.4.1` runtime test, OpenCode's `Glob` skipped `.agents/` by default because it is a dot-directory unless `hidden: true` was specified.
+- **Reliable Discovery Methods:**
+  - Use the available `skill` tool when appropriate.
+  - Read a known skill's `SKILL.md` directly (for example, `.agents/skills/<skill-name>/SKILL.md`).
+  - Pass `hidden: true` to `Glob` when searching for skills by pattern under `.agents/`.
+- **Scope Note:** This behavior was observed in the Phase 8.2 OpenCode `v2.4.1` test environment and is not a guarantee for every OpenCode version or configuration.

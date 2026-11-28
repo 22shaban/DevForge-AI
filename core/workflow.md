@@ -37,3 +37,31 @@ When an agent finishes a task or passes work to the user or another agent, it mu
 - **Decisions Made:** Key choices and brief reasoning.
 - **Verification Steps:** How to confirm the work is complete and accurate.
 - **Open Questions / Next Steps:** Any remaining items or recommended next phase actions.
+
+## 5. Resumable Task Checkpoints (`.ai/tasks.md`)
+
+Workflows must remain resumable across interruptions (such as hosted-model free quota exhaustion, rate limits, context limits, or temporary tool/model unavailability) using `.ai/tasks.md` without external tools or services:
+
+- **Prompt Checkpointing:** Update task states (`pending`, `in_progress`, `done`, `blocked`) promptly—especially before handing work to another agent and immediately after receiving its result.
+- **Blocked-Task Record:** When an `in_progress` task is interrupted, immediately change its state to `blocked` (never leave a stale `in_progress` state after a known interruption) and record:
+  - Exact task ID.
+  - Reason for blocking and any relevant error or quota message (when available).
+  - Last completed checkpoint.
+  - Files already changed.
+  - Remaining work and required next action.
+- **Pre-Resume Protocol:** Before resuming after any interruption:
+  1. Read `.ai/tasks.md`.
+  2. Inspect actual repository state.
+  3. Verify completed tasks rather than blindly trusting their status.
+  4. Resume from the earliest incomplete task.
+  5. Do not repeat completed work unnecessarily.
+  6. Never mark `blocked` or incomplete work as `done`.
+
+## 6. Standalone Self-Review Labeling
+
+When one agent performs implementation and review sequentially without separate, tool-isolated reviewer execution, the review must be labeled **`Standalone Self-Review (No Tool Isolation)`** and must never be represented as an independent review. The report must state clearly that:
+
+- The same agent performed both implementation and review.
+- Reviewer isolation was not technically enforced.
+- The result is not equivalent to an independently isolated review.
+- The user was given the exact verification commands and their actual outputs.

@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadingEl.hidden = true;
     emptyEl.hidden = items.length > 0;
 
-    for (const item of items) {
+    items.forEach((item, index) => {
       const li = document.createElement("li");
       li.className = "item-row";
 
@@ -29,12 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
       delBtn.type = "button";
       delBtn.className = "delete-btn";
       delBtn.textContent = "Delete";
-      delBtn.addEventListener("click", () => handleDelete(item.id));
+      delBtn.addEventListener("click", () => handleDelete(item.id, index));
 
       li.appendChild(span);
       li.appendChild(delBtn);
       listEl.appendChild(li);
-    }
+    });
   }
 
   async function loadItems() {
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  async function handleDelete(id) {
+  async function handleDelete(id, deletedIndex) {
     setStatus("");
     try {
       const res = await fetch(`/api/items/${id}`, { method: "DELETE" });
@@ -62,6 +62,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       setStatus("Item deleted.");
       await loadItems();
+      const remainingButtons = listEl.querySelectorAll(".delete-btn");
+      if (remainingButtons.length > 0) {
+        const targetIndex = Math.min(deletedIndex, remainingButtons.length - 1);
+        remainingButtons[targetIndex].focus();
+      } else {
+        titleInput.focus();
+      }
     } catch (err) {
       setStatus(err.message || "Error deleting item.", true);
     }

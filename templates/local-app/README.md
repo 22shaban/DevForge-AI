@@ -20,7 +20,8 @@ local-app/
 │   ├── styles.css       # Mobile-first CSS3 with system fonts and focus styles
 │   └── app.js           # Vanilla JS fetch() client using safe textContent rendering
 └── tests/
-    └── test_db.py       # Zero-dependency unittest suite using temporary SQLite DBs
+    ├── test_db.py       # Zero-dependency unittest suite using temporary SQLite DBs
+    └── test_server.py   # In-memory HTTP handler/API tests (no network port required)
 ```
 
 ## How to Copy into a New Project (Windows PowerShell)
@@ -62,7 +63,19 @@ python backend/server.py
 
 ## Verification & Tests (Zero Dependencies)
 
+Run Python compilation and the complete unit test suite (`test_db.py` and `test_server.py`) from the project root:
+
 ```powershell
-python -m py_compile backend/db.py backend/server.py tests/test_db.py
-python -m unittest discover -s tests
+python -m py_compile backend/db.py backend/server.py tests/test_db.py tests/test_server.py
+python -m unittest discover -s tests -v
 ```
+
+### Manual Mobile & Accessibility Checklist
+
+1. Open `http://127.0.0.1:8000` in your browser and open DevTools (`F12`).
+2. Test at `320px`, `375px`, and desktop (`1280px`) widths:
+   - Confirm there is no horizontal scrolling (`scrollWidth <= clientWidth`).
+   - Add a long unbroken item title and confirm it wraps cleanly inside the list row.
+   - Confirm the form input, **Add** button, and **Delete** buttons are easy to tap (`>= 44px` height).
+3. Test keyboard focus after deletion:
+   - Tab to a **Delete** button and press `Enter`/`Space` on the first, middle, and last items—confirm focus moves cleanly to the next button (or previous button when deleting the last item, or the title input when the list is empty).

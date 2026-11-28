@@ -59,3 +59,10 @@ Run these checks from the repository root in PowerShell:
 
 - **Observed:** `.agents/agents.json` JSON syntax, 8 `agents/*.md` files, 12 `.agents/skills/*/SKILL.md` files, and `.agents/rules/devforge-core.md` (with 4 explicit `@[label](path)` includes) were verified on disk, and Antigravity session discovery of those rules, agents, and skills was observed in this workspace.
 - **Unverified:** Independent runtime tool-enforcement testing (such as confirming tool-blocking behavior in a separate test run) has not been executed.
+
+### Observed Read-Only Subagent Fallback (Phase 8.2)
+
+- **VERIFIED (Phase 8.2 test environment):** Manifest-loaded custom subagents (loaded from `agents/*.md` via `.agents/agents.json`) had read-only and messaging tools only in the tested environment. Consequently, `backend-dev` and `frontend-dev` subagents could not edit files or execute shell commands there.
+- **Fallback Behavior:** `orchestrator-pm` used the documented sequential/standalone fallback to complete implementation and run verification commands, while `quality-security-reviewer` remained read-only as a subagent and independently inspected files and supplied verification evidence.
+- **Preserved Guardrails:** When using this fallback, `orchestrator-pm` must still preserve single file ownership, all three human approval gates, post-edit verification requirements, and strict reviewer read-only boundaries.
+- **Scope Note:** This is an observed environment-specific limitation in the Phase 8.2 test configuration, **not** a universal Antigravity restriction across all versions or configurations.
